@@ -1,0 +1,13 @@
+2026-12-30T11:48:09.251238+00:00
+> .\.venv\Scripts\python.exe -m unittest tests.test_benchmark -v
+test_counterbalance (tests.test_benchmark.BenchmarkTests) ... ok
+test_different_repeat_saved_separately (tests.test_benchmark.BenchmarkTests) ... ok
+test_existing_directory_preserved (tests.test_benchmark.BenchmarkTests) ... ok
+test_record_no_plan_without_zeroing_metrics (tests.test_benchmark.BenchmarkTests) ... ok
+test_warmup_excluded_and_failed_attempts_never_resampled (tests.test_benchmark.BenchmarkTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.016s
+
+OK
+Exit code: 0

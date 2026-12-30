@@ -1,0 +1,145 @@
+2026-12-30T11:55:03.499819+00:00
+> python -m venv .venv-repro
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe --version
+Python 3.10.11
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m pip install --no-index --find-links .wheels -r requirements.txt
+Looking in links: .wheels
+Processing .\.wheels\pillow-12.3.0-cp310-cp310-win_amd64.whl
+Installing collected packages: Pillow
+Successfully installed Pillow-12.3.0
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m pip check
+No broken requirements found.
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m pip list --disable-pip-version-check
+Package    Version
+---------- -------
+pillow     12.3.0
+pip        23.0.1
+setuptools 65.5.0
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe checks/preflight.py
+INPUT PASS | 90 cases | 360 routes reachable | 90 serial witnesses
+Max serial makespan: 118 ticks | horizon: 144
+BFS totals by map for F (2/4/6): {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}
+No planner benchmark has been run by this script.
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m unittest discover -s tests -v
+test_360_distances_and_trajectories (test_astar.AStarTests) ... ok
+test_identity (test_astar.AStarTests) ... ok
+test_isolation_and_blocked_endpoint (test_astar.AStarTests) ... ok
+test_right_before_down_and_down_before_up (test_astar.AStarTests) ... ok
+test_counterbalance (test_benchmark.BenchmarkTests) ... ok
+test_different_repeat_saved_separately (test_benchmark.BenchmarkTests) ... ok
+test_existing_directory_preserved (test_benchmark.BenchmarkTests) ... ok
+test_record_no_plan_without_zeroing_metrics (test_benchmark.BenchmarkTests) ... ok
+test_warmup_excluded_and_failed_attempts_never_resampled (test_benchmark.BenchmarkTests) ... ok
+test_frozen_inputs (test_cases.CaseTests) ... ok
+test_micro_fixtures_and_prefix (test_cases.CaseTests) ... ok
+test_orientation_and_order (test_cases.CaseTests) ... ok
+test_c1_save_complete_conflicting_paths (test_independent.IndependentTests) ... ok
+test_c2_one_swap_no_vertex (test_independent.IndependentTests) ... ok
+test_c3_no_disappearing_at_goal (test_independent.IndependentTests) ... ok
+test_c4_and_c5 (test_independent.IndependentTests) ... ok
+test_misreported_failure_or_incomplete_success_is_invalid (test_independent.IndependentTests) ... ok
+test_no_plan_preserves_prefix_without_team_metrics (test_independent.IndependentTests) ... ok
+test_c1_agent_one_yields (test_prioritized.PrioritizedTests) ... ok
+test_c2_swap_is_impossible (test_prioritized.PrioritizedTests) ... ok
+test_c3_target_is_free_until_horizon_on_arrival (test_prioritized.PrioritizedTests) ... ok
+test_c4_no_interference (test_prioritized.PrioritizedTests) ... ok
+test_c5_feasible_but_fixed_order_blocks_second_agent (test_prioritized.PrioritizedTests) ... ok
+test_first_id_fails_without_automatic_extension (test_prioritized.PrioritizedTests) ... ok
+test_narrow_demos_round_trip_and_determinism (test_prioritized.PrioritizedTests) ... ok
+test_actual_gif_positions_and_timing (test_render.ReplayTests) ... ok
+test_per_agent_costs (test_render.ReplayTests) ... ok
+test_reject_unpaired_inputs (test_render.ReplayTests) ... ok
+test_c5_prefix_has_no_team_cost (test_report.ReportTests) ... ok
+test_denominators_and_paired_failures (test_report.ReportTests) ... ok
+test_raw_integrity_and_medians (test_report.ReportTests) ... ok
+test_reject_forged_success_counter_and_partial_path (test_report.ReportTests) ... ok
+test_c3_future_crossing_forces_first_arrival_at_three (test_spacetime.ReservationTests) ... ok
+test_deadline_exactly_144_and_145 (test_spacetime.ReservationTests) ... ok
+test_destination_occupied_and_waiting (test_spacetime.ReservationTests) ... ok
+test_future_visit_on_last_tick_is_included (test_spacetime.ReservationTests) ... ok
+test_legal_following (test_spacetime.ReservationTests) ... ok
+test_no_reservations_matches_all_360_m3_distances (test_spacetime.ReservationTests) ... ok
+test_occupied_start_and_start_already_goal (test_spacetime.ReservationTests) ... ok
+test_reserves_all_ticks_but_only_actual_edges (test_spacetime.ReservationTests) ... ok
+test_reverse_edge_even_when_destination_is_free (test_spacetime.ReservationTests) ... ok
+test_revisit_after_actually_leaving (test_spacetime.ReservationTests) ... ok
+test_input_faults_are_separate (test_validate.InvalidTests) ... ok
+test_missing_or_extra_agent (test_validate.InvalidTests) ... ok
+test_path_faults_precede_any_conflict (test_validate.InvalidTests) ... ok
+test_zero_horizon_and_bad_horizon (test_validate.InvalidTests) ... ok
+test_c1_one_vertex_and_one_wait_repair (test_validate.ManualTests) ... ok
+test_c2_swap_departure_tick (test_validate.ManualTests) ... ok
+test_c3_parked_agent_and_no_padding_charge (test_validate.ManualTests) ... ok
+test_c4_separate_lanes (test_validate.ManualTests) ... ok
+test_c5_hand_solution (test_validate.ManualTests) ... ok
+test_following_is_legal (test_validate.ManualTests) ... ok
+test_singleton_and_deadline (test_validate.ManualTests) ... ok
+test_three_agents_same_cell_two_ticks_not_swaps (test_validate.ManualTests) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.843s
+
+OK
+Independent BFS and trajectory checks: 360/360. Totals: {'F': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}, 'X': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}}
+GIF: 280 recorded positions, 20 waiting rings, 5 conflict marks verified
+Empty reservation table: 360/360 arrival times match M3
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.independent
+C1 A conflict [{'kind': 'vertex', 't': 2, 'agents': (0, 1), 'cell': (2, 2), 'edge': None}] D/W/T 8 0 4 -> artifacts/cross_A.json
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.demo --case N-2-X-0 --methods A B
+N-2-X-0 A conflict | arrivals=(16, 16) D/W/T=32/0/16 vertex=1 swap=0 | artifacts/N-2-X-0_A.json
+  first: {'kind': 'vertex', 't': 8, 'agents': (0, 1), 'cell': (8, 6), 'edge': None}
+N-2-X-0 B ok | arrivals=(16, 21) D/W/T=32/5/21 vertex=0 swap=0 | artifacts/N-2-X-0_B.json
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.demo --case N-4-X-0 --methods A B
+N-4-X-0 A conflict | arrivals=(16, 16, 22, 22) D/W/T=76/0/22 vertex=3 swap=2 | artifacts/N-4-X-0_A.json
+  first: {'kind': 'vertex', 't': 8, 'agents': (0, 1), 'cell': (8, 6), 'edge': None}
+N-4-X-0 B ok | arrivals=(16, 21, 29, 34) D/W/T=80/20/34 vertex=0 swap=0 | artifacts/N-4-X-0_B.json
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.demo --case C2 --methods A B
+C2 A conflict | arrivals=(1, 1) D/W/T=2/0/1 vertex=0 swap=1 | artifacts/C2_A.json
+  first: {'kind': 'swap', 't': 0, 'agents': (0, 1), 'cell': None, 'edge': ((0, 0), (1, 0))}
+C2 B no_plan | arrivals=None D/W/T=None/None/None vertex=None swap=None | artifacts/C2_B.json
+  failed_id=1 prefix=1 reason=no route under fixed reservations by H=144
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.demo --case C5 --methods A B
+C5 A conflict | arrivals=(2, 2) D/W/T=4/0/2 vertex=1 swap=0 | artifacts/C5_A.json
+  first: {'kind': 'vertex', 't': 1, 'agents': (0, 1), 'cell': (1, 0), 'edge': None}
+C5 B no_plan | arrivals=None D/W/T=None/None/None vertex=None swap=None | artifacts/C5_B.json
+  failed_id=1 prefix=1 reason=no route under fixed reservations by H=144
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.render --case N-4-X-0
+artifacts/comparison.gif | 35 ticks | 25.8s | focus t=8 | waits/extra moves by ID: [(0, 0), (5, 0), (5, 2), (10, 2)]
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m unittest tests.test_render -v
+test_actual_gif_positions_and_timing (tests.test_render.ReplayTests) ... ok
+test_per_agent_costs (tests.test_render.ReplayTests) ... ok
+test_reject_unpaired_inputs (tests.test_render.ReplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.307s
+
+OK
+GIF: 280 recorded positions, 20 waiting rings, 5 conflict marks verified
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.benchmark --repeat 3 --out runs/repro
+runs/repro | 90 pairs | 180 unique (case,method) | 540 timed rows | complete
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m src.report --run runs/repro
+PASS | 180 unique records | 18 groups x 5 | both/A only/B only/neither=(24, 0, 66, 0) | n, extra_D, W, extra_T=(90, '0', '1', '0')
+runs/repro/summary.csv and report.md
+Exit code: 0
+> .\.venv-repro\Scripts\python.exe -m checks.compare runs/v01 runs/repro
+PASS raw.csv: 540 rows, all non-timing fields equal
+PASS summary.csv: 180 rows, all non-timing fields equal
+PASS 180/180 byte-identical traces, fixed sources, inputs and protocol
+PASS both summaries and reports match independently checked data
+PASS M6 archive, frozen code, 9 original artifacts and 4 demo/batch matches
+Exit code: 0

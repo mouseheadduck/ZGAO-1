@@ -1,0 +1,12 @@
+2026-12-30T11:46:16.032230+00:00
+> .\.venv\Scripts\python.exe -m unittest tests.test_render -v
+test_actual_gif_positions_and_timing (tests.test_render.ReplayTests) ... ok
+test_per_agent_costs (tests.test_render.ReplayTests) ... ok
+test_reject_unpaired_inputs (tests.test_render.ReplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.292s
+
+OK
+GIF: 280 recorded positions, 20 waiting rings, 5 conflict marks verified
+Exit code: 0

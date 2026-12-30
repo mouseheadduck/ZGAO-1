@@ -1,8 +1,8 @@
 # DONE ｜ZGAO-1 预研记录与交接
 
-**2026-12-30 · v0.1 · 6/10 · 0/90 对。**  
-第二阶段 M4–M6 通过。核心版本为 [ZGAO-1-core-v0.1-m6.zip](releases/ZGAO-1-core-v0.1-m6.zip)，下一项为 M7。  
-以下原始里程碑和占位表保留为开工记录。最新验收见 [M6](#m6)，逐项记录按时间追加。
+**2026-12-30 · v0.1 · 10/10 · 90/90 对。**  
+**M1–M10 全部通过，已按 TARGET 停止开发。** [双方法回放](artifacts/comparison.gif) · [正式报告](runs/v01/report.md) · [复现报告](runs/repro/report.md) · [核验日志](evidence/M10.txt) · [核心存档](releases/ZGAO-1-core-v0.1-m6.zip)  
+以下原始里程碑和占位表保留为开工记录。最新验收见 [M10](#m10)，逐项记录按时间追加。
 
 ## 已核实的准备工作
 
@@ -136,3 +136,67 @@ BFS 数字分别为每种地图下 2、4、6 机在 5 组 F 任务中的单机�
 - 后续　M7，`python -m src.render --case N-4-X-0`。
 
 **第二阶段小结**　核心版本 `v0.1-m6` 固定两法与检查器，保留单测日志、窄街原始轨迹及失败前缀。存档校验值见 [SHA-256](releases/ZGAO-1-core-v0.1-m6.zip.sha256)。
+
+<!-- accepted 2026-12-30T11:46:31+00:00 -->
+### M7
+
+**同场景回放 · PASS**  
+2026-12-30 11:46:31 UTC · Codex · v0.1-m7 · 本项 0:04:49 · 累计 0:14:07
+
+- 修改　`src/render.py`、`tests/test_render.py`、`artifacts/comparison.gif`、[渲染日志](evidence/M7.txt)，同步更新 `TODO.md`、`DONE.md` 和验收日志。
+- 命令　在项目虚拟环境（Python 3.10.11，Pillow 12.3.0）运行 `python -m src.render --case N-4-X-0`、`python -m unittest tests.test_render -v`。
+- 实测　3/3。解码 1440×1000、35 帧、25.8 秒的 GIF，核对 280 个位置、20 个等待标记、5 处冲突。t=8 停 4 秒，t=34 停 5 秒。B 的 0–3 号各等待 0/5/5/10 拍，额外移动 0/0/2/2 格。复核 M6 的 9 份 JSON 均未变化。 [Log](evidence/M7-check.txt)
+- 问题与边界　默认解释器没有 Pillow，已仅在项目环境安装。预览发现换边箭头缺字，已改为机号和文字，实际 GIF 已复查。回放仅按 JSON 逐拍取点。
+- 后续　M8，`python -m src.benchmark --repeat 3 --out runs/v01`。
+
+<!-- accepted 2026-12-30T11:48:48+00:00 -->
+### M8
+
+**冻结后批跑 · PASS**  
+2026-12-30 11:48:48 UTC · Codex · v0.1-m8 · 本项 0:02:17 · 累计 0:16:24
+
+- 修改　`src/benchmark.py`、`tests/test_benchmark.py`、[raw.csv](runs/v01/raw.csv)、[manifest.json](runs/v01/manifest.json)、`runs/v01/traces/`、[批次审计](evidence/M8-audit.txt)，同步更新 `TODO.md`、`DONE.md` 和验收日志。
+- 命令　`python -m unittest tests.test_benchmark -v`、`python -m src.benchmark --repeat 3 --out runs/v01`。随后以 Python 核对原表行序、文件摘要、源代码和 M6 存档。
+- 实测　[记录器测试 5/5](evidence/M8-tests.txt)。Windows 10.0.22631 AMD64，Intel Core Ultra 5 125H，Python 3.10.11。90 对、180 个唯一方法记录、540 个正计时值、180 份 JSON。每例每法先预热一次，正式轮 AB/BA 各 135 次。180 组三次状态和路径一致，原表与轨迹逐行一致，M6 的 11 个源码文件未变。 [Log](evidence/M8.txt)
+- 问题与边界　所有时钟只包围单进程 plan 调用，含新预约表，不含校验、文件操作和渲染。批次 issues 为空。失败不会重抽，重复跑须另建目录。
+- 后续　M9，`python -m src.report --run runs/v01`。
+
+**第三阶段小结**　双方法同步回放和配对原始记录可离线查阅。正式统计将按场景去重，三次计时不扩大样本数。
+
+<!-- accepted 2026-12-30T11:52:42+00:00 -->
+### M9
+
+**结论与反例 · PASS**  
+2026-12-30 11:52:42 UTC · Codex · v0.1-m9 · 本项 0:03:54 · 累计 0:20:18
+
+- 修改　`src/report.py`、`tests/test_report.py`、[summary.csv](runs/v01/summary.csv)、[report.md](runs/v01/report.md)，同步更新 `TODO.md`、`DONE.md` 和验收日志。
+- 命令　`python -m unittest tests.test_report -v`、`python -m src.report --run runs/v01`。
+- 实测　4/4 测试通过。180 条去重记录，18 组各 5 例。两法都成功/仅 A/仅 B/都失败为 24/0/66/0。A 的 66 例冲突均转为 B 成功，B 全部 90 例独立验轨通过。A 顶点/换边 480/35，B 为 0/0。B 成功 90 例的 ΔD/W/ΔT 中位数 0/1/0，66 例转换子集为 2/3/1。单例三次取中位数后跨 90 例再取中位数，A 0.170550 ms，B 0.831100 ms。两组演示的 4 份 JSON 与正式批次逐字节相同。 [Log](evidence/M9.txt)
+- 问题与边界　每条完整路径均满足单机下界和等待恒等式。仅 24 对可直接比较可执行方案。C5 单列在 90 对之外，手写解可行而 B 无方案。未作真实飞行外推。
+- 后续　M10，`python -m venv .venv-repro`，按 README 从安装到报告顺序复现。
+
+<!-- accepted 2026-12-30T11:55:53+00:00 -->
+### M10
+
+**干净环境复现与停止开发 · PASS**  
+2026-12-30 11:55:53 UTC · Codex · v0.1-m10 · 本项 0:03:11 · 累计 0:23:29
+
+- 修改　`README.md`、`requirements.txt`、`checks/compare.py`、`.gitignore`、`.gitattributes`、`runs/repro/`，重新生成并核对 `artifacts/`，同步更新 `TODO.md`、`DONE.md` 和验收日志。
+- 命令　`python -m venv .venv-repro`。在该环境用 `python -m pip install --no-index --find-links .wheels -r requirements.txt` 安装 M7 从 PyPI 获取的同版包，随后运行 `python checks/preflight.py`、`python -m unittest discover -s tests -v`、`python -m src.independent`、M6 四条 demo、`python -m src.render --case N-4-X-0`、`python -m unittest tests.test_render -v`、`python -m src.benchmark --repeat 3 --out runs/repro`、`python -m src.report --run runs/repro`、`python -m checks.compare runs/v01 runs/repro`。完整顺序见日志。
+- 实测　独立虚拟环境 Python 3.10.11，未启用系统包，Pillow 12.3.0。54/54 单测通过，重绘后回放复核 3/3。两批 180/180 份轨迹逐字节一致，540 条原始行及 180 条去重行除耗时外字段一致。两个报告均与各自原始数据相符。复现中位毫秒 A 0.163500、B 0.844950。回放前后 SHA-256 均为 `15f4192d31ed8f4b0d207b466604ab18dab3cc5b65f192c2a4c44f3eb7ae1d1b`。 [Log](evidence/M10.txt)
+- 问题与边界　机器耗时可波动。固定输入与 TARGET 的原始摘要未变，核心包校验和与代码核验通过。预研只适用于给定离散模型，固定顺序有 C5 反例。
+- 后续　已达到停止条件。保留现有版本、证据和局限。未来研究范围待另行确认。
+
+**第四阶段小结**　正式对照及复现均通过。开发终止于 v0.1，未扩展研究方向。
+
+## 正式验收结果
+
+| 项目 | 实测 |
+|---|---|
+| 正式批次 / 核心 / 复现 | [v01](runs/v01/manifest.json) / [v0.1-m6](releases/ZGAO-1-core-v0.1-m6.zip) / [repro](runs/repro/manifest.json) |
+| 两法都成功 / 仅 A / 仅 B / 都失败 | 24 / 0 / 66 / 0，共 90 对 |
+| A 冲突且 B 成功 / A 冲突 | 66/66 |
+| B 完整输出中有冲突或非法的条数 | 0/90 |
+| B 距离增量 / 等待 / 末达增量中位数 | 全部成功 90 例为 0/1/0，66 个转换案例为 2/3/1 |
+| A / B 规划耗时 | 每例 3 次计时的中位数再跨 90 例取中位数，0.170550 / 0.831100 ms |
+| 反例 / 演示 | [C5 固定顺序失败](artifacts/C5_B.json)，可行手写路线见[报告](runs/v01/report.md)。[一分钟讲解](README.md)与[同步回放](artifacts/comparison.gif) |

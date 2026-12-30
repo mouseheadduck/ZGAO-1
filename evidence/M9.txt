@@ -1,0 +1,16 @@
+2026-12-30T11:52:20.375251+00:00
+> .\.venv\Scripts\python.exe -m unittest tests.test_report -v
+test_c5_prefix_has_no_team_cost (tests.test_report.ReportTests) ... ok
+test_denominators_and_paired_failures (tests.test_report.ReportTests) ... ok
+test_raw_integrity_and_medians (tests.test_report.ReportTests) ... ok
+test_reject_forged_success_counter_and_partial_path (tests.test_report.ReportTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.205s
+
+OK
+Exit code: 0
+> .\.venv\Scripts\python.exe -m src.report --run runs/v01
+PASS | 180 unique records | 18 groups x 5 | both/A only/B only/neither=(24, 0, 66, 0) | n, extra_D, W, extra_T=(90, '0', '1', '0')
+runs/v01/summary.csv and report.md
+Exit code: 0

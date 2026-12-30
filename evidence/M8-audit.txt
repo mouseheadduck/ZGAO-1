@@ -1,0 +1,3 @@
+PASS raw.csv and source hashes verified. M6 core files unchanged: 11
+90 pairs, 180 unique traces, 540 positive timed rows, 180 x 3 consistent repeats.
+Order verified: 135 AB, 135 BA. Each trace and CSV row agrees. No re-sampling.

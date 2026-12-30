@@ -1,0 +1,4 @@
+2026-12-30T11:48:14.348064+00:00
+> .\.venv\Scripts\python.exe -m src.benchmark --repeat 3 --out runs/v01
+runs/v01 | 90 pairs | 180 unique (case,method) | 540 timed rows | complete
+Exit code: 0

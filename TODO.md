@@ -46,8 +46,8 @@ python -m src.demo --case N-4-X-0 --methods A B
 
 ## 3　做一次能讲清楚的对照
 
-- [ ] **M7 · 75 min ｜同场景回放**　`python -m src.render --case N-4-X-0` 只读取 M6 的 JSON。并排显示 A、B，相同坐标、颜色、时间轴和机号。停在首次冲突，标出格子或边，注明 A 为冲突轨迹。右侧指出实际让行或绕行者，结束显示到达数、D/W/T、冲突数及“2D simulation”。验收 `artifacts/comparison.gif` 或同一张 PNG 的冲突前、冲突时、抵达三列。渲染到时即用 PNG。禁止重算、美化或手改路线。
-- [ ] **M8 · 60 min ｜冻结后批跑**　`python -m src.benchmark --repeat 3 --out runs/v01`。固定输入和代码版本，交替 A/B 先后次序，单独预热，重建预约表。每对输入两法均跑，写 `raw.csv`、`manifest.json`、逐例轨迹和失败原因。清单记版本、Python、操作系统、CPU、H、顺序及预检结果。验收 90 对、180 个唯一方法记录、540 条计时行。失败也逐次留行，指标不适用写 NA，禁止失败重抽。
+- [x] **M7 · 75 min ｜同场景回放**　`python -m src.render --case N-4-X-0` 只读取 M6 的 JSON。并排显示 A、B，相同坐标、颜色、时间轴和机号。停在首次冲突，标出格子或边，注明 A 为冲突轨迹。右侧指出实际让行或绕行者，结束显示到达数、D/W/T、冲突数及“2D simulation”。验收 `artifacts/comparison.gif` 或同一张 PNG 的冲突前、冲突时、抵达三列。渲染到时即用 PNG。禁止重算、美化或手改路线。 [PASS](DONE.md#m7)
+- [x] **M8 · 60 min ｜冻结后批跑**　`python -m src.benchmark --repeat 3 --out runs/v01`。固定输入和代码版本，交替 A/B 先后次序，单独预热，重建预约表。每对输入两法均跑，写 `raw.csv`、`manifest.json`、逐例轨迹和失败原因。清单记版本、Python、操作系统、CPU、H、顺序及预检结果。验收 90 对、180 个唯一方法记录、540 条计时行。失败也逐次留行，指标不适用写 NA，禁止失败重抽。 [PASS](DONE.md#m8)
 
 最低原始表字段如下。重复执行时另建批次目录，不能覆盖旧结果。
 
@@ -57,8 +57,8 @@ case_id,map,n,mode,row_set,method,repeat,status,failed_id,reason,vertex,swap,D,W
 
 ## 4　复现、解释、停止
 
-- [ ] **M9 · 75 min ｜结论与反例**　`python -m src.report --run runs/v01`。去重三次重复，只将计时取中位数。生成 `summary.csv` 和 `report.md`。检查四格表和为 90、每组 5 例、B 的完整路径全部通过独立复核、距离下界和等待恒等式成立。列出一例成功和一例失败，若 B 在 90 例均成功，用 C5 并注明它在批次外。对照 A 的冲突方案时只作下界解释。
-- [ ] **M10 · 45 min ｜干净环境复现**　写 `README.md`、`requirements.txt`，列明安装、预检、单测、演示、批跑与报告命令。从新环境按原顺序跑一遍，结果放 `runs/repro`。与 v01 对照，除时钟、路径前缀和环境元数据外，状态、轨迹及指标一致。检查图片与 JSON 对齐。记录版本、限制与下一步。验收通过即停，不自动推送或联系导师。
+- [x] **M9 · 75 min ｜结论与反例**　`python -m src.report --run runs/v01`。去重三次重复，只将计时取中位数。生成 `summary.csv` 和 `report.md`。检查四格表和为 90、每组 5 例、B 的完整路径全部通过独立复核、距离下界和等待恒等式成立。列出一例成功和一例失败，若 B 在 90 例均成功，用 C5 并注明它在批次外。对照 A 的冲突方案时只作下界解释。 [PASS](DONE.md#m9)
+- [x] **M10 · 45 min ｜干净环境复现**　写 `README.md`、`requirements.txt`，列明安装、预检、单测、演示、批跑与报告命令。从新环境按原顺序跑一遍，结果放 `runs/repro`。与 v01 对照，除时钟、路径前缀和环境元数据外，状态、轨迹及指标一致。检查图片与 JSON 对齐。记录版本、限制与下一步。验收通过即停，不自动推送或联系导师。 [PASS](DONE.md#m10)
 
 **一分钟讲解顺序**　前 10 秒交代任务和假设，接着 15 秒展示基线的首次冲突，再用 20 秒解释等待或绕行，最后 15 秒展示真实统计和 C5。若模型未通过，明确展示失败位置。
 
