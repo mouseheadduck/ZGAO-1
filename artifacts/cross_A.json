@@ -1,0 +1,20 @@
+{
+  "case_id": "C1",
+  "method": "A",
+  "H": 144,
+  "width": 5,
+  "height": 5,
+  "free": [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [2, 3], [2, 4]],
+  "missions": [[[0, 2], [4, 2]], [[2, 0], [2, 4]]],
+  "paths": [[[0, 2], [1, 2], [2, 2], [3, 2], [4, 2]], [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4]]],
+  "status": "conflict",
+  "failed_id": null,
+  "reason": null,
+  "arrivals": [4, 4],
+  "D": 8,
+  "W": 0,
+  "T": 4,
+  "vertex": 1,
+  "swap": 0,
+  "conflicts": [{"kind": "vertex", "t": 2, "agents": [0, 1], "cell": [2, 2], "edge": null}]
+}

@@ -1,0 +1,28 @@
+# Local interpreters, package downloads and tests
+.venv*/
+.wheels/
+.review/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+build/
+dist/
+
+# Local logs, unmodified seed archive and personal settings
+evidence/local/
+ZGAO-1-plan.zip
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Preserve the two published batches. New experiments stay local by default.
+runs/*
+!runs/v01/
+!runs/repro/

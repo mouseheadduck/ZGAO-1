@@ -1,0 +1,20 @@
+{
+  "case_id": "C2",
+  "method": "B",
+  "H": 144,
+  "width": 2,
+  "height": 1,
+  "free": [[0, 0], [1, 0]],
+  "missions": [[[0, 0], [1, 0]], [[1, 0], [0, 0]]],
+  "paths": [[[0, 0], [1, 0]]],
+  "status": "no_plan",
+  "failed_id": 1,
+  "reason": "no route under fixed reservations by H=144",
+  "arrivals": null,
+  "D": null,
+  "W": null,
+  "T": null,
+  "vertex": null,
+  "swap": null,
+  "conflicts": null
+}

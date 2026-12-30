@@ -1,0 +1,40 @@
+[Local root replaced with ./ for distribution. Test results unchanged.]
+2026-12-30T11:35:57.110255+00:00
+> python -m unittest tests.test_validate -v
+test_input_faults_are_separate (tests.test_validate.InvalidTests) ... ok
+test_missing_or_extra_agent (tests.test_validate.InvalidTests) ... ok
+test_path_faults_precede_any_conflict (tests.test_validate.InvalidTests) ... ok
+test_zero_horizon_and_bad_horizon (tests.test_validate.InvalidTests) ... ok
+test_c1_one_vertex_and_one_wait_repair (tests.test_validate.ManualTests) ... ok
+test_c2_swap_departure_tick (tests.test_validate.ManualTests) ... ok
+test_c3_parked_agent_and_no_padding_charge (tests.test_validate.ManualTests) ... ok
+test_c4_separate_lanes (tests.test_validate.ManualTests) ... ok
+test_c5_hand_solution (tests.test_validate.ManualTests) ... FAIL
+test_following_is_legal (tests.test_validate.ManualTests) ... ok
+test_singleton_and_deadline (tests.test_validate.ManualTests) ... ok
+test_three_agents_same_cell_two_ticks_not_swaps (tests.test_validate.ManualTests) ... ok
+
+======================================================================
+FAIL: test_c5_hand_solution (tests.test_validate.ManualTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_validate.py", line 50, in test_c5_hand_solution
+    self.assertEqual((result.status, result.D, result.W, result.T), ("ok", 5, 1, 4))
+AssertionError: Tuples differ: ('ok', 6, 1, 4) != ('ok', 5, 1, 4)
+
+First differing element 1:
+6
+5
+
+- ('ok', 6, 1, 4)
+?        ^
+
++ ('ok', 5, 1, 4)
+?        ^
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+FAILED (failures=1)
+Exit code: 1

@@ -1,0 +1,20 @@
+2026-12-30T11:33:50.501427+00:00
+> python --version
+Python 3.10.11
+Exit code: 0
+> python checks/preflight.py
+INPUT PASS | 90 cases | 360 routes reachable | 90 serial witnesses
+Max serial makespan: 118 ticks | horizon: 144
+BFS totals by map for F (2/4/6): {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}
+No planner benchmark has been run by this script.
+Exit code: 0
+> python -m unittest tests.test_cases -v
+test_frozen_inputs (tests.test_cases.CaseTests) ... ok
+test_micro_fixtures_and_prefix (tests.test_cases.CaseTests) ... ok
+test_orientation_and_order (tests.test_cases.CaseTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
+Exit code: 0

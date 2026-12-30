@@ -1,0 +1,19 @@
+2026-12-30T11:39:57.665348+00:00
+> python -m unittest tests.test_spacetime -v
+test_c3_future_crossing_forces_first_arrival_at_three (tests.test_spacetime.ReservationTests) ... ok
+test_deadline_exactly_144_and_145 (tests.test_spacetime.ReservationTests) ... ok
+test_destination_occupied_and_waiting (tests.test_spacetime.ReservationTests) ... ok
+test_future_visit_on_last_tick_is_included (tests.test_spacetime.ReservationTests) ... ok
+test_legal_following (tests.test_spacetime.ReservationTests) ... ok
+test_no_reservations_matches_all_360_m3_distances (tests.test_spacetime.ReservationTests) ... ok
+test_occupied_start_and_start_already_goal (tests.test_spacetime.ReservationTests) ... ok
+test_reserves_all_ticks_but_only_actual_edges (tests.test_spacetime.ReservationTests) ... ok
+test_reverse_edge_even_when_destination_is_free (tests.test_spacetime.ReservationTests) ... ok
+test_revisit_after_actually_leaving (tests.test_spacetime.ReservationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.116s
+
+OK
+Empty reservation table: 360/360 arrival times match M3
+Exit code: 0

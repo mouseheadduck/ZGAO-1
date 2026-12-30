@@ -1,0 +1,10 @@
+ZGAO-1-core-v0.1-m6.zip SHA-256 4ad64f89bef6a8c65b37c0ef58d1f74165005e1035ad6af5e629ed0371d88d12
+38 files checked against working tree. ZIP CRC passed.
+Extracted archive: python -m unittest discover -s tests
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 0.174s
+
+OK
+Independent BFS and trajectory checks: 360/360. Totals: {'F': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}, 'X': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}}
+Empty reservation table: 360/360 arrival times match M3

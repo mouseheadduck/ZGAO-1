@@ -1,0 +1,74 @@
+2026-12-30T11:41:06.345902+00:00
+> python -m unittest discover -s tests -v
+test_360_distances_and_trajectories (test_astar.AStarTests) ... ok
+test_identity (test_astar.AStarTests) ... ok
+test_isolation_and_blocked_endpoint (test_astar.AStarTests) ... ok
+test_right_before_down_and_down_before_up (test_astar.AStarTests) ... ok
+test_frozen_inputs (test_cases.CaseTests) ... ok
+test_micro_fixtures_and_prefix (test_cases.CaseTests) ... ok
+test_orientation_and_order (test_cases.CaseTests) ... ok
+test_c1_save_complete_conflicting_paths (test_independent.IndependentTests) ... ok
+test_c2_one_swap_no_vertex (test_independent.IndependentTests) ... ok
+test_c3_no_disappearing_at_goal (test_independent.IndependentTests) ... ok
+test_c4_and_c5 (test_independent.IndependentTests) ... ok
+test_misreported_failure_or_incomplete_success_is_invalid (test_independent.IndependentTests) ... ok
+test_no_plan_preserves_prefix_without_team_metrics (test_independent.IndependentTests) ... ok
+test_c1_agent_one_yields (test_prioritized.PrioritizedTests) ... ok
+test_c2_swap_is_impossible (test_prioritized.PrioritizedTests) ... ok
+test_c3_target_is_free_until_horizon_on_arrival (test_prioritized.PrioritizedTests) ... ok
+test_c4_no_interference (test_prioritized.PrioritizedTests) ... ok
+test_c5_feasible_but_fixed_order_blocks_second_agent (test_prioritized.PrioritizedTests) ... ok
+test_first_id_fails_without_automatic_extension (test_prioritized.PrioritizedTests) ... ok
+test_narrow_demos_round_trip_and_determinism (test_prioritized.PrioritizedTests) ... ok
+test_c3_future_crossing_forces_first_arrival_at_three (test_spacetime.ReservationTests) ... ok
+test_deadline_exactly_144_and_145 (test_spacetime.ReservationTests) ... ok
+test_destination_occupied_and_waiting (test_spacetime.ReservationTests) ... ok
+test_future_visit_on_last_tick_is_included (test_spacetime.ReservationTests) ... ok
+test_legal_following (test_spacetime.ReservationTests) ... ok
+test_no_reservations_matches_all_360_m3_distances (test_spacetime.ReservationTests) ... ok
+test_occupied_start_and_start_already_goal (test_spacetime.ReservationTests) ... ok
+test_reserves_all_ticks_but_only_actual_edges (test_spacetime.ReservationTests) ... ok
+test_reverse_edge_even_when_destination_is_free (test_spacetime.ReservationTests) ... ok
+test_revisit_after_actually_leaving (test_spacetime.ReservationTests) ... ok
+test_input_faults_are_separate (test_validate.InvalidTests) ... ok
+test_missing_or_extra_agent (test_validate.InvalidTests) ... ok
+test_path_faults_precede_any_conflict (test_validate.InvalidTests) ... ok
+test_zero_horizon_and_bad_horizon (test_validate.InvalidTests) ... ok
+test_c1_one_vertex_and_one_wait_repair (test_validate.ManualTests) ... ok
+test_c2_swap_departure_tick (test_validate.ManualTests) ... ok
+test_c3_parked_agent_and_no_padding_charge (test_validate.ManualTests) ... ok
+test_c4_separate_lanes (test_validate.ManualTests) ... ok
+test_c5_hand_solution (test_validate.ManualTests) ... ok
+test_following_is_legal (test_validate.ManualTests) ... ok
+test_singleton_and_deadline (test_validate.ManualTests) ... ok
+test_three_agents_same_cell_two_ticks_not_swaps (test_validate.ManualTests) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.171s
+
+OK
+Independent BFS and trajectory checks: 360/360. Totals: {'F': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}, 'X': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}}
+Empty reservation table: 360/360 arrival times match M3
+Exit code: 0
+> python -m src.demo --case N-2-X-0 --methods A B
+N-2-X-0 A conflict | arrivals=(16, 16) D/W/T=32/0/16 vertex=1 swap=0 | artifacts/N-2-X-0_A.json
+  first: {'kind': 'vertex', 't': 8, 'agents': (0, 1), 'cell': (8, 6), 'edge': None}
+N-2-X-0 B ok | arrivals=(16, 21) D/W/T=32/5/21 vertex=0 swap=0 | artifacts/N-2-X-0_B.json
+Exit code: 0
+> python -m src.demo --case N-4-X-0 --methods A B
+N-4-X-0 A conflict | arrivals=(16, 16, 22, 22) D/W/T=76/0/22 vertex=3 swap=2 | artifacts/N-4-X-0_A.json
+  first: {'kind': 'vertex', 't': 8, 'agents': (0, 1), 'cell': (8, 6), 'edge': None}
+N-4-X-0 B ok | arrivals=(16, 21, 29, 34) D/W/T=80/20/34 vertex=0 swap=0 | artifacts/N-4-X-0_B.json
+Exit code: 0
+> python -m src.demo --case C2 --methods A B
+C2 A conflict | arrivals=(1, 1) D/W/T=2/0/1 vertex=0 swap=1 | artifacts/C2_A.json
+  first: {'kind': 'swap', 't': 0, 'agents': (0, 1), 'cell': None, 'edge': ((0, 0), (1, 0))}
+C2 B no_plan | arrivals=None D/W/T=None/None/None vertex=None swap=None | artifacts/C2_B.json
+  failed_id=1 prefix=1 reason=no route under fixed reservations by H=144
+Exit code: 0
+> python -m src.demo --case C5 --methods A B
+C5 A conflict | arrivals=(2, 2) D/W/T=4/0/2 vertex=1 swap=0 | artifacts/C5_A.json
+  first: {'kind': 'vertex', 't': 1, 'agents': (0, 1), 'cell': (1, 0), 'edge': None}
+C5 B no_plan | arrivals=None D/W/T=None/None/None vertex=None swap=None | artifacts/C5_B.json
+  failed_id=1 prefix=1 reason=no route under fixed reservations by H=144
+Exit code: 0

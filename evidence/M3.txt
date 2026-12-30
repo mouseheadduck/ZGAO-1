@@ -1,0 +1,13 @@
+2026-12-30T11:36:49.607399+00:00
+> python -m unittest tests.test_astar -v
+test_360_distances_and_trajectories (tests.test_astar.AStarTests) ... ok
+test_identity (tests.test_astar.AStarTests) ... ok
+test_isolation_and_blocked_endpoint (tests.test_astar.AStarTests) ... ok
+test_right_before_down_and_down_before_up (tests.test_astar.AStarTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.066s
+
+OK
+Independent BFS and trajectory checks: 360/360. Totals: {'F': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}, 'X': {'S': [158, 310, 460], 'D': [176, 346, 514], 'N': [188, 382, 578]}}
+Exit code: 0

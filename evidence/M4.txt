@@ -1,0 +1,17 @@
+2026-12-30T11:38:24.333594+00:00
+> python -m unittest tests.test_independent -v
+test_c1_save_complete_conflicting_paths (tests.test_independent.IndependentTests) ... ok
+test_c2_one_swap_no_vertex (tests.test_independent.IndependentTests) ... ok
+test_c3_no_disappearing_at_goal (tests.test_independent.IndependentTests) ... ok
+test_c4_and_c5 (tests.test_independent.IndependentTests) ... ok
+test_misreported_failure_or_incomplete_success_is_invalid (tests.test_independent.IndependentTests) ... ok
+test_no_plan_preserves_prefix_without_team_metrics (tests.test_independent.IndependentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+Exit code: 0
+> python -m src.independent
+C1 A conflict [{'kind': 'vertex', 't': 2, 'agents': (0, 1), 'cell': (2, 2), 'edge': None}] D/W/T 8 0 4 -> artifacts/cross_A.json
+Exit code: 0
